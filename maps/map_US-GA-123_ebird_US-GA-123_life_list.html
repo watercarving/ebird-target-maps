@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Target Birds Map: US-GA-123</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.4.1/dist/MarkerCluster.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.4.1/dist/MarkerCluster.Default.css" />
+    <script src="https://unpkg.com/leaflet.markercluster@1.4.1/dist/leaflet.markercluster.js"></script>
+    <style>
+        body { margin: 0; padding: 0; font-family: sans-serif; }
+        #map { width: 100vw; height: 100vh; }
+        .bird-popup { font-size: 14px; }
+        .bird-popup b.title { color: #2c3e50; font-size: 16px; }
+        .bird-popup .species { color: #d35400; font-weight: bold; margin-top: 5px; }
+    </style>
+</head>
+<body>
+    <div id="map"></div>
+    <script>
+        var observations = [{"Common Name": "Sharp-shinned Hawk", "Scientific Name": "Accipiter striatus", "Location": "Personal cabin", "Latitude": 34.6676122, "Longitude": -84.5536421, "Date": "2026-09-01 17:00"}];
+
+        var map = L.map('map');
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 19,
+            attribution: '© OpenStreetMap'
+        }).addTo(map);
+
+        var markers = L.markerClusterGroup({
+            maxClusterRadius: 40,
+            spiderfyOnMaxZoom: true,
+            showCoverageOnHover: false,
+            zoomToBoundsOnClick: true
+        });
+
+        var bounds = [];
+
+        for (var i = 0; i < observations.length; i++) {
+            var obs = observations[i];
+            var lat = obs['Latitude'];
+            var lng = obs['Longitude'];
+
+            var popupText = "<div class='bird-popup'>" +
+                            "<b class='title'>📍 " + obs['Location'] + "</b><br/>" +
+                            "<div class='species'>🐦 " + obs['Common Name'] + "</div>" +
+                            "<i>" + obs['Scientific Name'] + "</i><br/>" +
+                            "📅 " + obs['Date'] + "</div>";
+
+            var marker = L.marker([lat, lng]);
+            marker.bindPopup(popupText);
+            markers.addLayer(marker);
+            bounds.push([lat, lng]);
+        }
+
+        map.addLayer(markers);
+
+        if (bounds.length > 0) {
+            map.fitBounds(bounds, {padding: [50, 50]});
+        } else {
+            map.setView([39.8283, -98.5795], 4);
+        }
+    </script>
+</body>
+</html>

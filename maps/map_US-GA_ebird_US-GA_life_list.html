@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Target Birds Map: US-GA</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.Default.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.js"></script>
+    <style>
+        body { margin: 0; padding: 0; font-family: sans-serif; }
+        #map { width: 100vw; height: 100vh; }
+        .bird-popup { font-size: 14px; max-width: 250px; }
+        .bird-popup b.title { color: #2c3e50; font-size: 16px; display: block; margin-bottom: 5px; }
+        .bird-popup .species { color: #d35400; font-weight: bold; margin-top: 5px; }
+    </style>
+</head>
+<body>
+    <div id="map"></div>
+    <script>
+        window.onerror = function(msg, url, lineNo, columnNo, error) {
+            alert("A rendering error occurred: " + msg + " (Line " + lineNo + ")");
+            return false;
+        };
+
+        var observations = [{"Common Name": "Rusty Blackbird", "Scientific Name": "Euphagus carolinus", "Location": "Sandy Creek Park", "Latitude": 34.0262545, "Longitude": -83.3833823, "Date": "2026-12-16 15:50"}, {"Common Name": "Rusty Blackbird", "Scientific Name": "Euphagus carolinus", "Location": "Legacy Park (Former United Methodist Children's Home)", "Latitude": 33.7686738, "Longitude": -84.2788467, "Date": "2026-12-16 13:01"}, {"Common Name": "Rusty Blackbird", "Scientific Name": "Euphagus carolinus", "Location": "Phinizy Swamp Nature Park", "Latitude": 33.3855863, "Longitude": -81.96069, "Date": "2026-12-16 12:24"}, {"Common Name": "Rusty Blackbird", "Scientific Name": "Euphagus carolinus", "Location": "Cook’s Trail--Oxbow Lake", "Latitude": 34.004503, "Longitude": -83.381011, "Date": "2026-12-16 09:35"}, {"Common Name": "Rusty Blackbird", "Scientific Name": "Euphagus carolinus", "Location": "Etowah Indian Mounds Historic Site", "Latitude": 34.1253, "Longitude": -84.80534, "Date": "2026-12-16 09:06"}, {"Common Name": "Rusty Blackbird", "Scientific Name": "Euphagus carolinus", "Location": "Stpckbridge Estates", "Latitude": 33.5531952, "Longitude": -84.2530215, "Date": "2026-12-15 14:05"}, {"Common Name": "Rusty Blackbird", "Scientific Name": "Euphagus carolinus", "Location": "Hall Farm", "Latitude": 31.1734188, "Longitude": -83.1069091, "Date": "2026-12-15 11:34"}, {"Common Name": "Rusty Blackbird", "Scientific Name": "Euphagus carolinus", "Location": "Chattahoochee River NRA--Johnson Ferry North Unit", "Latitude": 33.9470291, "Longitude": -84.4027891, "Date": "2026-12-15 08:45"}, {"Common Name": "Rusty Blackbird", "Scientific Name": "Euphagus carolinus", "Location": "Chattahoochee River NRA--Cochran Shoals Unit", "Latitude": 33.9029531, "Longitude": -84.4446534, "Date": "2026-12-14 13:00"}, {"Common Name": "Sandhill Crane", "Scientific Name": "Antigone canadensis", "Location": "Home", "Latitude": 33.304611, "Longitude": -84.542366, "Date": "2026-12-16 15:16"}, {"Common Name": "Sandhill Crane", "Scientific Name": "Antigone canadensis", "Location": "Home", "Latitude": 32.6861813, "Longitude": -83.0007653, "Date": "2026-12-16 15:00"}, {"Common Name": "Sandhill Crane", "Scientific Name": "Antigone canadensis", "Location": "161 Siniard Rd NW - private", "Latitude": 34.3973572, "Longitude": -84.8740487, "Date": "2026-12-16 12:46"}, {"Common Name": "Sandhill Crane", "Scientific Name": "Antigone canadensis", "Location": "Okefenokee NWR Chesser Island Homestead", "Latitude": 30.7150423, "Longitude": -82.1560805, "Date": "2026-12-16 08:33"}, {"Common Name": "Sandhill Crane", "Scientific Name": "Antigone canadensis", "Location": "Wildlife Drive-- Stop #4@ The Pond, Folkston, Georgia, US (30.729, -82.137)", "Latitude": 30.7290336, "Longitude": -82.137442, "Date": "2026-12-16 08:07"}, {"Common Name": "Sandhill Crane", "Scientific Name": "Antigone canadensis", "Location": "Field off Mud RD", "Latitude": 32.3060738, "Longitude": -81.6031674, "Date": "2026-12-15 17:23"}, {"Common Name": "Sandhill Crane", "Scientific Name": "Antigone canadensis", "Location": "1081 Oak Grove Church Road, Musella, Georgia, US (32.765, -84.03)", "Latitude": 32.7645373, "Longitude": -84.0296348, "Date": "2026-12-15 14:50"}, {"Common Name": "Sandhill Crane", "Scientific Name": "Antigone canadensis", "Location": "660 Kirkland Road, Watkinsville, Georgia, US (33.813, -83.359)", "Latitude": 33.81344, "Longitude": -83.359085, "Date": "2026-12-15 12:44"}, {"Common Name": "Sandhill Crane", "Scientific Name": "Antigone canadensis", "Location": "My Yard in Tucker", "Latitude": 33.8664774, "Longitude": -84.2122618, "Date": "2026-12-15 11:30"}, {"Common Name": "Sandhill Crane", "Scientific Name": "Antigone canadensis", "Location": "Menlo Way", "Latitude": 33.8769421, "Longitude": -84.2216234, "Date": "2026-12-15 11:20"}, {"Common Name": "Sandhill Crane", "Scientific Name": "Antigone canadensis", "Location": "US-Georgia-Roswell-11220 Hembree Springs Drive - 34.053x-84.343", "Latitude": 34.0532717, "Longitude": -84.3427174, "Date": "2026-12-15 11:01"}, {"Common Name": "Sandhill Crane", "Scientific Name": "Antigone canadensis", "Location": "Chattahoochee Nature Center", "Latitude": 34.004772, "Longitude": -84.382195, "Date": "2026-12-15 10:45"}, {"Common Name": "Sandhill Crane", "Scientific Name": "Antigone canadensis", "Location": "Etowah River Park", "Latitude": 34.2462118, "Longitude": -84.4765806, "Date": "2026-12-15 10:07"}, {"Common Name": "Sandhill Crane", "Scientific Name": "Antigone canadensis", "Location": "Dorsey Road, Lakeland, Georgia, US (31.001, -83.084)", "Latitude": 31.0005812, "Longitude": -83.0843048, "Date": "2026-12-15 09:53"}, {"Common Name": "Black-chinned Hummingbird", "Scientific Name": "Archilochus alexandri", "Location": "Ewing home, North Sherwood Drive", "Latitude": 30.8567411, "Longitude": -83.3249219, "Date": "2026-12-16 13:28"}, {"Common Name": "Black-chinned Hummingbird", "Scientific Name": "Archilochus alexandri", "Location": "North Sherwood Drive, Private, Valdosta, Georgia, US (30.857, -83.324)", "Latitude": 30.8568574, "Longitude": -83.3244096, "Date": "2026-12-16 12:39"}, {"Common Name": "Bonaparte's Gull", "Scientific Name": "Chroicocephalus philadelphia", "Location": "Ogeechee River", "Latitude": 31.942605, "Longitude": -81.289613, "Date": "2026-12-16 13:22"}, {"Common Name": "Bonaparte's Gull", "Scientific Name": "Chroicocephalus philadelphia", "Location": "Little Saint Simons Island--Myrtle Pond North Tower", "Latitude": 31.2862765, "Longitude": -81.2950582, "Date": "2026-12-15 15:16"}, {"Common Name": "Gadwall", "Scientific Name": "Mareca strepera", "Location": "Powder Springs Dallas Rd. Marsh", "Latitude": 33.8687547, "Longitude": -84.7053261, "Date": "2026-12-16 13:08"}, {"Common Name": "Gadwall", "Scientific Name": "Mareca strepera", "Location": "Roswell Riverwalk--Azalea & Willeo Rd. Wetlands", "Latitude": 34.0037502, "Longitude": -84.3755794, "Date": "2026-12-16 12:25"}, {"Common Name": "Gadwall", "Scientific Name": "Mareca strepera", "Location": "Clayton Co. Water Authority--Lake Blalock (Henry Co.) (limited access)", "Latitude": 33.4841686, "Longitude": -84.2789641, "Date": "2026-12-16 11:39"}, {"Common Name": "Gadwall", "Scientific Name": "Mareca strepera", "Location": "Grove Point Road A", "Latitude": 31.9523933, "Longitude": -81.21439, "Date": "2026-12-16 08:47"}, {"Common Name": "Gadwall", "Scientific Name": "Mareca strepera", "Location": "Clayton Co. Water Authority--E.L. Huie Ponds (limited access)", "Latitude": 33.4769269, "Longitude": -84.3368968, "Date": "2026-12-16 08:19"}, {"Common Name": "Gadwall", "Scientific Name": "Mareca strepera", "Location": "Roadside Pond 84.76256", "Latitude": 32.558011, "Longitude": -84.762556, "Date": "2026-12-15 12:54"}, {"Common Name": "Gadwall", "Scientific Name": "Mareca strepera", "Location": "Rum Creek M.A.R.S.H. Project", "Latitude": 33.0611908, "Longitude": -83.8700044, "Date": "2026-12-15 08:22"}, {"Common Name": "King Rail", "Scientific Name": "Rallus elegans", "Location": "Phinizy Swamp Nature Park", "Latitude": 33.3855863, "Longitude": -81.96069, "Date": "2026-12-16 12:24"}, {"Common Name": "King Rail", "Scientific Name": "Rallus elegans", "Location": "The Ford Field and River Club", "Latitude": 31.919348, "Longitude": -81.2837997, "Date": "2026-12-16 07:50"}, {"Common Name": "American Wigeon", "Scientific Name": "Mareca americana", "Location": "Little Saint Simons Island--Myrtle Pond South East Tower", "Latitude": 31.276972, "Longitude": -81.2931027, "Date": "2026-12-16 10:19"}, {"Common Name": "American Wigeon", "Scientific Name": "Mareca americana", "Location": "Little Saint Simons Island--Myrtle Pond East Tower", "Latitude": 31.2823608, "Longitude": -81.2915041, "Date": "2026-12-16 10:02"}, {"Common Name": "American Wigeon", "Scientific Name": "Mareca americana", "Location": "Big Creek & Camp Creek Pond, Alpharetta, Georgia, US (34.091, -84.241)", "Latitude": 34.09052, "Longitude": -84.2410167, "Date": "2026-12-14 13:13"}, {"Common Name": "Horned Grebe", "Scientific Name": "Podiceps auritus", "Location": "Bear Creek Reservoir (Jackson Co.)", "Latitude": 33.9843637, "Longitude": -83.5249329, "Date": "2026-12-16 09:42"}, {"Common Name": "Horned Grebe", "Scientific Name": "Podiceps auritus", "Location": "Plant Wansley—North End", "Latitude": 33.440808, "Longitude": -85.025698, "Date": "2026-12-16 08:21"}, {"Common Name": "Vesper Sparrow", "Scientific Name": "Pooecetes gramineus", "Location": "Etowah Indian Mounds Historic Site", "Latitude": 34.1253, "Longitude": -84.80534, "Date": "2026-12-16 09:06"}, {"Common Name": "Vesper Sparrow", "Scientific Name": "Pooecetes gramineus", "Location": "GARH CBC 6A (restricted access)", "Latitude": 32.0236031, "Longitude": -81.2255462, "Date": "2026-12-16 07:13"}, {"Common Name": "Vesper Sparrow", "Scientific Name": "Pooecetes gramineus", "Location": "Ocmulgee PFA", "Latitude": 32.3851808, "Longitude": -83.4841096, "Date": "2026-12-15 13:02"}, {"Common Name": "Vesper Sparrow", "Scientific Name": "Pooecetes gramineus", "Location": "Empress rd vacant lot", "Latitude": 30.689332, "Longitude": -83.562236, "Date": "2026-12-15 10:30"}, {"Common Name": "Horned Lark", "Scientific Name": "Eremophila alpestris", "Location": "Etowah Indian Mounds Historic Site", "Latitude": 34.1253, "Longitude": -84.80534, "Date": "2026-12-16 09:06"}, {"Common Name": "Nelson's Sparrow", "Scientific Name": "Ammospiza nelsoni", "Location": "Grove Point Road A", "Latitude": 31.9523933, "Longitude": -81.21439, "Date": "2026-12-16 08:47"}, {"Common Name": "Redhead", "Scientific Name": "Aythya americana", "Location": "Sandy Creek Park", "Latitude": 34.0262545, "Longitude": -83.3833823, "Date": "2026-12-16 08:17"}, {"Common Name": "Redhead", "Scientific Name": "Aythya americana", "Location": "2611 Seaboard Coastline Drive, Savannah, Georgia, US (32.084, -81.152)", "Latitude": 32.0844967, "Longitude": -81.151835, "Date": "2026-12-14 13:05"}, {"Common Name": "Rufous Hummingbird", "Scientific Name": "Selasphorus rufus", "Location": "Diamond Head Cir", "Latitude": 33.823044, "Longitude": -84.279149, "Date": "2026-12-16 07:53"}, {"Common Name": "Virginia Rail", "Scientific Name": "Rallus limicola", "Location": "Richmond Hill WTP", "Latitude": 31.909731, "Longitude": -81.3164234, "Date": "2026-12-16 07:49"}, {"Common Name": "Virginia Rail", "Scientific Name": "Rallus limicola", "Location": "Chief Of Love Road", "Latitude": 31.987118, "Longitude": -81.286221, "Date": "2026-12-16 07:08"}, {"Common Name": "American Woodcock", "Scientific Name": "Scolopax minor", "Location": "Rocky Mound Hunting Farm", "Latitude": 32.7975414, "Longitude": -83.9978778, "Date": "2026-12-15 16:26"}, {"Common Name": "American Black Duck", "Scientific Name": "Anas rubripes", "Location": "Stone Mountain Park", "Latitude": 33.8128138, "Longitude": -84.1552734, "Date": "2026-12-15 14:09"}, {"Common Name": "Northern Pintail", "Scientific Name": "Anas acuta", "Location": "Stone Mountain Park", "Latitude": 33.8128138, "Longitude": -84.1552734, "Date": "2026-12-15 14:09"}, {"Common Name": "Northern Pintail", "Scientific Name": "Anas acuta", "Location": "Rum Creek WMA--Dove Fields", "Latitude": 33.0657921, "Longitude": -83.8633257, "Date": "2026-12-15 10:33"}, {"Common Name": "Piping Plover", "Scientific Name": "Charadrius melodus", "Location": "Jekyll Island", "Latitude": 31.0683134, "Longitude": -81.4033039, "Date": "2026-12-15 12:05"}, {"Common Name": "White-crowned Sparrow", "Scientific Name": "Zonotrichia leucophrys", "Location": "North Hall Community Center & Park", "Latitude": 34.4057058, "Longitude": -83.7982178, "Date": "2026-12-15 09:59"}];
+
+        var map = L.map('map').setView([39.8283, -98.5795], 4);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 19,
+            attribution: '&copy; OpenStreetMap'
+        }).addTo(map);
+
+        var markers = L.markerClusterGroup({
+            maxClusterRadius: 40,
+            spiderfyOnMaxZoom: true,
+            showCoverageOnHover: false,
+            zoomToBoundsOnClick: true
+        });
+
+        var bounds = [];
+
+        for (var i = 0; i < observations.length; i++) {
+            var obs = observations[i];
+            var lat = obs['Latitude'];
+            var lng = obs['Longitude'];
+            if (lat == null || lng == null) continue;
+
+            var locName = String(obs['Location'] || '').replace(/</g, "&lt;").replace(/>/g, "&gt;");
+            var comName = String(obs['Common Name'] || '').replace(/</g, "&lt;").replace(/>/g, "&gt;");
+            var sciName = String(obs['Scientific Name'] || '').replace(/</g, "&lt;").replace(/>/g, "&gt;");
+            var obsDate = String(obs['Date'] || '').replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+            var popupText = "<div class='bird-popup'>" +
+                            "<b class='title'>📍 " + locName + "</b>" +
+                            "<div class='species'>🐦 " + comName + "</div>" +
+                            "<i>" + sciName + "</i><br/>" +
+                            "📅 " + obsDate + "</div>";
+
+            var marker = L.marker([lat, lng]);
+            marker.bindPopup(popupText);
+            markers.addLayer(marker);
+            bounds.push([lat, lng]);
+        }
+
+        map.addLayer(markers);
+
+        if (bounds.length > 0) {
+            map.fitBounds(bounds, {padding: [50, 50], maxZoom: 12});
+        }
+    </script>
+</body>
+</html>
